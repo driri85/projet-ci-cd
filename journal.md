@@ -30,3 +30,7 @@ Warning: No files were found with the provided path: traget/projet-ci-cd-*.jar. 
 
 couleur du job: vert
 
+
+### pour aller plus loin
+
+rien ne casse 
