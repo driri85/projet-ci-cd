@@ -44,3 +44,13 @@ couleur du job: vert
 ### pour aller plus loin
 
 rien ne casse 
+
+## VersionTest.java : les trois temps des tests
+
+### 1
+| Test                                   | Préparé                                                | Exécuté                               | Vérifié                                            |
+|----------------------------------------|--------------------------------------------------------|---------------------------------------|----------------------------------------------------|
+| `parse_reads_the_three_numbers` (l. 15) | la chaîne `"1.4.2"`                                    | `Version.parse(...)`                  | `major() == 1`, `minor() == 4`, `patch() == 2`     |
+| `next_minor_resets_the_patch` (l. 25)  | une version 1.4.2, obtenue par `Version.parse("1.4.2")` | `.nextMinor()`                        | le résultat s'écrit `"1.5.0"`                      |
+| `compare_is_numeric` (l. 33)           | deux versions, 1.10.0 et 1.9.0                         | `compareTo(...)`                      | le résultat est `> 0`, donc 1.10.0 est après 1.9.0 |
+| `parse_rejects_garbage` (l. 39)        | la chaîne mal formée `"1.4"`                           | `Version.parse("1.4")`, dans la lambda | une `IllegalArgumentException` est levée           |
