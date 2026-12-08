@@ -24,4 +24,9 @@ build 25: BUILD SUCCESS
 
 {"version":"0.1.0-SNAPSHOT"}
 
+### 10
+
+Warning: No files were found with the provided path: traget/projet-ci-cd-*.jar. No artifacts will be uploaded.
+
+couleur du job: vert
 
