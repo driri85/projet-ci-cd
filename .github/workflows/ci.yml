@@ -16,7 +16,7 @@ jobs:
     strategy:
       matrix: { java: ['21','25'], runs: ["ubuntu-latest", "windows-latest"]}
       fail-fast: false
-    runs-on: ubuntu-latest
+    runs-on: ${{matrix.runs}}
 
     steps:
       - name: Checkout Code
