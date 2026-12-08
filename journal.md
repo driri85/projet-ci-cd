@@ -20,4 +20,8 @@
 build 21: Process completed with exit code 1.
 build 25: BUILD SUCCESS
 
+### 9
+
+{"version":"0.1.0-SNAPSHOT"}
+
 
