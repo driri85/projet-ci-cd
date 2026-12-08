@@ -30,18 +30,31 @@ public record Version(int major, int minor, int patch) implements Comparable<Ver
       throw new IllegalArgumentException("expected MAJOR.MINOR.PATCH, got: " + raw, e);
     }
   }
-
-  /** A fix: only the patch moves. */
+/*
   public Version nextPatch() {
-    return new Version(major, minor, patch + 1);
+      return new Version(major, minor, patch + 1);
   }
 
-  /** A feature: the minor moves and the patch goes back to zero. */
   public Version nextMinor() {
     return new Version(major, minor + 1, 0);
   }
 
-  // TODO (TP 08): nextMajor() — a breaking change resets minor AND patch.
+  public Version nextMajor() {
+      return new Version(major+1, 0, 0);
+  }
+ */
+
+  public Version nextVersion(String version) {
+      switch (version) {
+          case "major":
+              return new Version(major+1, 0, 0);
+          case "minor":
+              return new Version(major, minor + 1, 0);
+          case "patch":
+              return new Version(major, minor, patch + 1);
+      }
+      throw new IllegalArgumentException("expected MAJOR.MINOR.PATCH, got: " + version);
+}
 
   @Override
   public int compareTo(Version other) {

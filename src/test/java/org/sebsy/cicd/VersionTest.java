@@ -21,17 +21,34 @@ class VersionTest {
   }
 
   @Test
+  @DisplayName("parse accepts 0.0.0, the lowest version")
+  void parse_accepts_the_lowest_version() {
+    Version version = Version.parse("0.0.0");
+
+    assertEquals(new Version(0, 0, 0), version);
+  }
+
+  @Test
   @DisplayName("a feature resets the patch")
   void next_minor_resets_the_patch() {
-    Version next = Version.parse("1.4.2").nextMinor();
+    Version next = Version.parse("1.4.2").nextVersion("minor");
 
     assertEquals("1.5.0", next.toString());
   }
+
+    @Test
+    @DisplayName("a major resets the minor")
+    void next_major_resets_the_minor() {
+        Version next = Version.parse("1.4.2").nextVersion("major");
+
+        assertEquals("2.0.0", next.toString());
+    }
 
   @Test
   @DisplayName("versions compare number by number, not as text")
   void compare_is_numeric() {
     assertTrue(Version.parse("1.10.0").compareTo(Version.parse("1.9.0")) > 0);
+    assertTrue(Version.parse("2.0.0").compareTo(Version.parse("1.99.99")) > 0);
   }
 
   @Test

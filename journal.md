@@ -54,3 +54,28 @@ rien ne casse
 | `next_minor_resets_the_patch` (l. 25)  | une version 1.4.2, obtenue par `Version.parse("1.4.2")` | `.nextMinor()`                        | le résultat s'écrit `"1.5.0"`                      |
 | `compare_is_numeric` (l. 33)           | deux versions, 1.10.0 et 1.9.0                         | `compareTo(...)`                      | le résultat est `> 0`, donc 1.10.0 est après 1.9.0 |
 | `parse_rejects_garbage` (l. 39)        | la chaîne mal formée `"1.4"`                           | `Version.parse("1.4")`, dans la lambda | une `IllegalArgumentException` est levée           |
+
+### 2
+
+| Moment  | Tests | Couverture `Version` | Couverture `App` |
+| ------- |-------|----------------------|------------------|
+| étape 2 | 4     | 65%                  | 0%               |
+| étape 6 | 6     | 68%                  | 0%               |
+| étape 8 |       |                      |                  |
+
+
+### 3
+
+```shell
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:testCompile (default-testCompile) on project projet-ci-cd: Compilation failure
+[ERROR] /home/adrien/Nextcloud/Adrien/SDV/M1/CI-CD/projet-ci-cd/src/test/java/org/sebsy/cicd/VersionTest.java:[34,46] cannot find symbol
+[ERROR]   symbol:   method nextMajor()
+[ERROR]   location: class org.sebsy.cicd.Version
+```
+
+### 4
+
+```shell
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+```
+
