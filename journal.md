@@ -61,7 +61,7 @@ rien ne casse
 | ------- |-------|----------------------|------------------|
 | étape 2 | 4     | 65%                  | 0%               |
 | étape 6 | 6     | 68%                  | 0%               |
-| étape 8 |       |                      |                  |
+| étape 8 |       | 82%                  | 0%               |
 
 
 ### 3
@@ -77,5 +77,13 @@ rien ne casse
 
 ```shell
 [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+```
+
+### 7
+
+Prediction: verify va crashé car couverture de version < 80%
+
+```shell
+[WARNING] Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.74, but expected minimum is 0.80
 ```
 

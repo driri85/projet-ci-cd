@@ -28,6 +28,14 @@ class VersionTest {
     assertEquals(new Version(0, 0, 0), version);
   }
 
+    @Test
+    @DisplayName("a new patch update the verion")
+    void next_patch_update_version() {
+        Version next = Version.parse("1.4.2").nextVersion("patch");
+
+        assertEquals("1.4.3", next.toString());
+    }
+
   @Test
   @DisplayName("a feature resets the patch")
   void next_minor_resets_the_patch() {
