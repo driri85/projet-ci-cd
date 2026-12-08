@@ -87,3 +87,9 @@ Prediction: verify va crashé car couverture de version < 80%
 [WARNING] Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.74, but expected minimum is 0.80
 ```
 
+### 12
+
+```shell
+[ERROR] Low: Comparison of String objects using == or != in org.sebsy.cicd.App.health(HttpExchange) [org.sebsy.cicd.App] At App.java:[line 38] ES_COMPARING_STRINGS_WITH_EQ
+```
+
