@@ -67,7 +67,7 @@ public record Version(int major, int minor, int patch) implements Comparable<Ver
   }
 
   @Override
-  public Srting toString() {
+  public String toString() {
     return major + "." + minor + "." + patch;
   }
 }
