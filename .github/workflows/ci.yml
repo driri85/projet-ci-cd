@@ -50,7 +50,11 @@ jobs:
 
       - name: Open Issue
         if: failure() && github.ref == 'refs/heads/main' && matrix.java == '25' && matrix.runs == 'ubuntu-latest'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: >
           gh issue create
           --title "Echec de la CI sur main (run #${{ github.run_number }})"
-          --body "Le run a échoué : ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          --body "Le run a échoué : $RUN_URL"
