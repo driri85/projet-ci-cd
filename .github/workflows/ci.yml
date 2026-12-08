@@ -9,10 +9,12 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+concurrency: { group: "ci${{github.ref}}", cancel-in-progress: true }
+
 jobs:
   build:
     strategy:
-      matrix: { java: ['21','25']}
+      matrix: { java: ['21','25'], runs: ["ubuntu-latest", "windows-latest"]}
       fail-fast: false
     runs-on: ubuntu-latest
 
