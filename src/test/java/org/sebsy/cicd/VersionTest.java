@@ -57,11 +57,18 @@ class VersionTest {
     void compare_is_numeric() {
         assertTrue(Version.parse("1.10.0").compareTo(Version.parse("1.9.0")) > 0);
         assertTrue(Version.parse("2.0.0").compareTo(Version.parse("1.99.99")) > 0);
+        assertTrue(Version.parse("1.4.2").compareTo(Version.parse("1.4.2")) == 0);
     }
 
     @Test
     @DisplayName("a malformed version is rejected, never guessed")
     void parse_rejects_garbage() {
         assertThrows(IllegalArgumentException.class, () -> Version.parse("1.4"));
+        assertThrows(IllegalArgumentException.class, () -> Version.parse("1.4.z"));
+        assertThrows(IllegalArgumentException.class, () -> Version.parse("1.4.-2"));
+        assertThrows(IllegalArgumentException.class, () -> Version.parse("1.-4.2"));
+        assertThrows(IllegalArgumentException.class, () -> Version.parse("-1.4.2"));
+        assertThrows(
+                IllegalArgumentException.class, () -> Version.parse("1.4.2").nextVersion("azerty"));
     }
 }
