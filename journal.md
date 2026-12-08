@@ -12,3 +12,12 @@
 
 1er run : maven cache is not found
 2eme run: Cache restored from key: setup-java-Linux-x64-maven-974bfc784c9d04a6451ec145a6807a5948839e0e28d852b51072ccce688520a7
+
+### 7
+
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile (default-compile) on project projet-ci-cd: Fatal error compiling: error: release version 25 not supported -> [Help 1]
+
+build 21: Process completed with exit code 1.
+build 25: BUILD SUCCESS
+
+
