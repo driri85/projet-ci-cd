@@ -10,64 +10,52 @@ import java.util.Objects;
  */
 public record Version(int major, int minor, int patch) implements Comparable<Version> {
 
-  public Version {
-    if (major < 0 || minor < 0 || patch < 0) {
-      throw new IllegalArgumentException("a version number is never negative: " + major + "." + minor + "." + patch);
+    public Version {
+        if (major < 0 || minor < 0 || patch < 0) {
+            throw new IllegalArgumentException(
+                    "a version number is never negative: " + major + "." + minor + "." + patch);
+        }
     }
-  }
 
-  /** Parses {@code 1.4.2}. Anything else is rejected rather than guessed. */
-  public static Version parse(String raw) {
-    Objects.requireNonNull(raw, "raw");
-    String[] parts = raw.strip().split("\\.");
-    if (parts.length != 3) {
-      throw new IllegalArgumentException("expected MAJOR.MINOR.PATCH, got: " + raw);
+    /** Parses {@code 1.4.2}. Anything else is rejected rather than guessed. */
+    public static Version parse(String raw) {
+        Objects.requireNonNull(raw, "raw");
+        String[] parts = raw.strip().split("\\.");
+        if (parts.length != 3) {
+            throw new IllegalArgumentException("expected MAJOR.MINOR.PATCH, got: " + raw);
+        }
+        try {
+            return new Version(Integer.parseInt(parts[0]), Integer.parseInt(parts[1]), Integer.parseInt(parts[2]));
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("expected MAJOR.MINOR.PATCH, got: " + raw, e);
+        }
     }
-    try {
-      return new Version(
-          Integer.parseInt(parts[0]), Integer.parseInt(parts[1]), Integer.parseInt(parts[2]));
-    } catch (NumberFormatException e) {
-      throw new IllegalArgumentException("expected MAJOR.MINOR.PATCH, got: " + raw, e);
+
+    public Version nextVersion(String version) {
+        switch (version) {
+            case "major":
+                return new Version(major + 1, 0, 0);
+            case "minor":
+                return new Version(major, minor + 1, 0);
+            case "patch":
+                return new Version(major, minor, patch + 1);
+            default:
+                throw new IllegalArgumentException("expected MAJOR.MINOR.PATCH, got: " + version);
+        }
     }
-  }
-/*
-  public Version nextPatch() {
-      return new Version(major, minor, patch + 1);
-  }
 
-  public Version nextMinor() {
-    return new Version(major, minor + 1, 0);
-  }
-
-  public Version nextMajor() {
-      return new Version(major+1, 0, 0);
-  }
- */
-
-  public Version nextVersion(String version) {
-      switch (version) {
-          case "major":
-              return new Version(major+1, 0, 0);
-          case "minor":
-              return new Version(major, minor + 1, 0);
-          case "patch":
-              return new Version(major, minor, patch + 1);
-      }
-      throw new IllegalArgumentException("expected MAJOR.MINOR.PATCH, got: " + version);
-}
-
-  @Override
-  public int compareTo(Version other) {
-    int m = Integer.compare(major, other.major);
-    if (m != 0) {
-      return m;
+    @Override
+    public int compareTo(Version other) {
+        int m = Integer.compare(major, other.major);
+        if (m != 0) {
+            return m;
+        }
+        int n = Integer.compare(minor, other.minor);
+        return n == 0 ? Integer.compare(patch, other.patch) : n;
     }
-    int n = Integer.compare(minor, other.minor);
-    return n != 0 ? n : Integer.compare(patch, other.patch);
-  }
 
-  @Override
-  public String toString() {
-    return major + "." + minor + "." + patch;
-  }
+    @Override
+    public String toString() {
+        return major + "." + minor + "." + patch;
+    }
 }

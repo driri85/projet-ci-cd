@@ -23,6 +23,7 @@
     <jacoco.version>0.8.15</jacoco.version>
     <checkstyle.version>3.6.0</checkstyle.version>
     <spotbug.version>4.10.4.1</spotbug.version>
+    <spotless.version>3.10.4</spotless.version>
     <!-- Deliberately outdated: TP 10 needs a real CVE to find (Log4Shell). See the README. -->
     <log4j.version>2.14.1</log4j.version>
   </properties>
@@ -50,6 +51,26 @@
 
   <build>
     <plugins>
+      <!-- Cheapest gate first: formatting is checked in validate, before anything compiles.
+           `mvn spotless:apply` fixes what it reports. -->
+      <plugin>
+        <groupId>com.diffplug.spotless</groupId>
+        <artifactId>spotless-maven-plugin</artifactId>
+        <version>${spotless.version}</version>
+        <configuration>
+          <java>
+            <palantirJavaFormat/>
+          </java>
+        </configuration>
+        <executions>
+          <execution>
+            <id>spotless</id>
+            <phase>validate</phase>
+            <goals><goal>check</goal></goals>
+          </execution>
+        </executions>
+      </plugin>
+
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
