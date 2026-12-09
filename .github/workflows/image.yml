@@ -45,13 +45,13 @@ jobs:
             || { docker logs app; echo "::error::/health KO"; exit 1; }
           docker rm -f app
 
-      # Mode rapport d'abord (exit-code 0) : les CVE sont listees sans bloquer le job.
+      # Bloquant (exit-code 1) : une CVE HIGH/CRITICAL fait echouer le job avant le login, donc avant le push.
       - name: Scan Trivy
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
         with:
           image-ref: ${{ env.IMAGE }}:ci
           severity: 'HIGH,CRITICAL'
-          exit-code: '0'
+          exit-code: '1'
 
       # Publication : seul un push sur main publie, une PR s'arrete au test.
       - name: Login ghcr.io

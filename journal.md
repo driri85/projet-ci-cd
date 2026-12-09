@@ -204,3 +204,20 @@ ed142fd0673e97e23eac54620cfb913e5ce36c25	refs/tags/v0.36.0^{}
 C'est la ligne `refs/tags/v0.36.0^{}` (`ed142fd0…`) qui désigne le commit. La première ligne est l'objet
 du tag annoté lui-même (a9c7b0f…), pas un commit : le suffixe `^{}` est le tag « déréférencé ».
 On épingle donc `ed142fd0673e97e23eac54620cfb913e5ce36c25`.
+
+### 2
+
+Toutes les lignes de l'extrait sont `HIGH` (aucune `CRITICAL` visible). La seule qui a un correctif :
+
+| Library | Vulnerability | Severity | Status | Installed | Fixed |
+|---|---|---|---|---|---|
+| libc-bin (et libc6) | CVE-2026-136270 | HIGH | fixed | 2.41-12+deb13u5 | 2.41-12+deb13u6 |
+
+Les autres (libexpat1 x5, libuuid1 x4) sont `affected` : pas de version corrigée disponible.
+
+Total annoncé par Trivy : non lisible dans l'extrait (la ligne `Total: N (HIGH: x, CRITICAL: y)` qui précède
+le tableau n'a pas été collée). Comptage à la main du seul tableau collé : 10 CVE distinctes (1 + 5 + 4),
+sur 4 paquets. À remplacer par le total officiel.
+
+
+### 3
