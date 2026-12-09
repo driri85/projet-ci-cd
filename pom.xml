@@ -9,7 +9,7 @@
   <version>0.1.0-SNAPSHOT</version>
   <packaging>jar</packaging>
   <name>projet-ci-cd</name>
-  <description>Service de demonstration du module CI/CD : health, version, calcul SemVer.</description>
+  <description>Service de demonstration du module CI-CD : health, version, calcul SemVer.</description>
 
   <properties>
     <!-- 21, not 25: TP 07 builds this project on a JDK 21/25 matrix, and a floor at 25 would fail
