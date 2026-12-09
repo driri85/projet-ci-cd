@@ -45,11 +45,33 @@ jobs:
             || { docker logs app; echo "::error::/health KO"; exit 1; }
           docker rm -f app
 
-      # Bloquant (exit-code 1) : une CVE HIGH/CRITICAL fait echouer le job avant le login, donc avant le push.
-      - name: Scan Trivy
+      # Deux perimetres. OS d'abord, non bloquant : les CVE de Debian (souvent sans correctif) sont
+      # publiees dans un rapport, et ce rapport existe meme quand le scan des dependances echoue.
+      - name: Scan Trivy (OS, rapport)
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
         with:
           image-ref: ${{ env.IMAGE }}:ci
+          vuln-type: os
+          severity: 'HIGH,CRITICAL'
+          format: table
+          output: trivy-os.txt
+          exit-code: '0'
+
+      - name: Publier le rapport OS
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: trivy-os-report
+          path: trivy-os.txt
+          if-no-files-found: warn
+
+      # Bloquant : nos dependances (log4j...) dependent de nous, une CVE HIGH/CRITICAL fait echouer
+      # le job avant le login, donc avant le push.
+      - name: Scan Trivy (dependances, bloquant)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}:ci
+          vuln-type: library
           severity: 'HIGH,CRITICAL'
           exit-code: '1'
 
