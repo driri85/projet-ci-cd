@@ -5,9 +5,7 @@ RUN mvn -B dependency:go-offline
 COPY src ./src
 RUN mvn -B clean package -DskipTests
 
-FROM eclipse-temurin:25-jre-noble
+FROM gcr.io/distroless/java25-debian13:nonroot
 WORKDIR /app
-# Shaded (standalone) jar; original-*.jar is not matched by this glob.
 COPY --from=build /app/target/projet-ci-cd-*.jar app.jar
-USER 1000:1000
 ENTRYPOINT ["java", "-jar", "app.jar"]
