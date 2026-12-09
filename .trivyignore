@@ -1,0 +1,6 @@
+# CVE-2026-113351 : libexpat1 2.9.0-1~deb13u1, DoS via XML_ParserReset (HIGH, statut "affected").
+# Justification : aucun correctif Debian publie ; l'application n'analyse aucun XML venant de
+#   l'exterieur (HTTP JSON uniquement), le parseur n'est atteignable que par la config log4j locale.
+# Derogation accordee le 2026-12-09 par Adrien (TP 10, demonstration).
+# Revue obligatoire avant l'expiration ci-dessous ; passee cette date, la CVE reapparait dans le rapport.
+CVE-2026-113351 exp:2027-03-09
