@@ -132,3 +132,12 @@ Pour mesurer comme SonarQube Cloud la couverture du seul code nouveau, et non de
 | premier build en CI (étape 7)                 |        |
 | second build en CI                            |        |
 | visibilité du paquet à sa création (étape 12) |        |
+
+
+### 4
+
+Prediction: 
+- pour App.java:
+  - FROM eclipse-temurin:25-jre-noble
+- pour pom.xml:
+  - FROM maven:3.9-eclipse-temurin-25 AS build
