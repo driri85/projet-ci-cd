@@ -131,7 +131,7 @@ Pour mesurer comme SonarQube Cloud la couverture du seul code nouveau, et non de
 | contexte après `.dockerignore`                | ?        |
 | premier build en CI (étape 7)                 | 1.13 min |
 | second build en CI                            | 34 sec   |
-| visibilité du paquet à sa création (étape 12) |          |
+| visibilité du paquet à sa création (étape 12) | public   |
 
 
 ### 4
@@ -159,4 +159,18 @@ curl: (22) The requested URL returned error: 503
 Error: /health KO
 Error: Process completed with exit code 1.
 ```
+
+### 11
+
+```shell
+
+Recent tagged image versions
+
+    main
+    latest
+
+```
+
+le tag "latest" sera mis sur le push le plus récent
+
 
