@@ -1,0 +1,13 @@
+version: 2
+updates:
+  # Les SHA epingles dans .github/workflows : Dependabot propose le nouveau SHA et met a jour
+  # le tag en commentaire.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: maven
+    directory: /
+    schedule:
+      interval: weekly

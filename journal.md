@@ -188,3 +188,86 @@ Pourquoi c'est plutôt une bonne nouvelle
   code n'a ni shell, ni curl pour télécharger un outil, ni gestionnaire de paquets.
 - Plus petit : l'image est plus petite que eclipse-temurin:25-jre-noble, donc plus rapide à pousser et à tirer.
 - Plus propre : l'image ne contient que l'application, sans outil de débogage laissé en production.
+
+
+
+## TP 10
+
+### 1
+
+```
+$ git ls-remote --tags https://github.com/aquasecurity/trivy-action 'v0.36.0*'
+a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8	refs/tags/v0.36.0
+ed142fd0673e97e23eac54620cfb913e5ce36c25	refs/tags/v0.36.0^{}
+```
+
+C'est la ligne `refs/tags/v0.36.0^{}` (`ed142fd0…`) qui désigne le commit. La première ligne est l'objet
+du tag annoté lui-même (a9c7b0f…), pas un commit : le suffixe `^{}` est le tag « déréférencé ».
+On épingle donc `ed142fd0673e97e23eac54620cfb913e5ce36c25`.
+
+### 2
+
+Toutes les lignes de l'extrait sont `HIGH` (aucune `CRITICAL` visible). La seule qui a un correctif :
+
+| Library | Vulnerability | Severity | Status | Installed | Fixed |
+|---|---|---|---|---|---|
+| libc-bin (et libc6) | CVE-2026-136270 | HIGH | fixed | 2.41-12+deb13u5 | 2.41-12+deb13u6 |
+
+Les autres (libexpat1 x5, libuuid1 x4) sont `affected` : pas de version corrigée disponible.
+
+Total annoncé par Trivy : non lisible dans l'extrait (la ligne `Total: N (HIGH: x, CRITICAL: y)` qui précède
+le tableau n'a pas été collée). Comptage à la main du seul tableau collé : 10 CVE distinctes (1 + 5 + 4),
+sur 4 paquets. À remplacer par le total officiel.
+
+
+### 5
+
+Résumé du rapport :
+
+| Cible | Type | Vulnérabilités | Secrets |
+|---|---|---|---|
+| `ghcr.io/driri85/projet-ci-cd:ci` (debian 13.8) | debian | **11** | - |
+| `app/app.jar` | jar | **0** | - |
+
+Total Debian : `Total: 11 (HIGH: 11, CRITICAL: 0)`. Le jar est propre : plus de Log4Shell
+(CVE-2021-44228), ni de CVE-2021-45046 / CVE-2021-45105.
+
+Détail des 11 CVE, toutes `HIGH` :
+
+| Paquet | CVE | Statut | Version installée | Version corrigée | Titre |
+|---|---|---|---|---|---|
+| libc-bin, libc6 | CVE-2026-136270 | fixed | 2.41-12+deb13u5 | 2.41-12+deb13u6 | `OUTPUT_CHARSET` non assaini, transmis… |
+| libexpat1 | CVE-2026-113351 | affected | 2.9.0-1~deb13u1 | - | DoS : suivi mémoire incorrect dans `XML_ParserReset` |
+| libexpat1 | CVE-2026-115506 | affected | 2.9.0-1~deb13u1 | - | DoS : détection tardive de l'amplification d'entités |
+| libexpat1 | CVE-2026-117610 | affected | 2.9.0-1~deb13u1 | - | DoS : déréférencement NULL dans une entité externe |
+| libexpat1 | CVE-2026-118370 | affected | 2.9.0-1~deb13u1 | - | DoS : dépassement d'entier à l'analyse des attributs XML |
+| libexpat1 | CVE-2026-137992 | affected | 2.9.0-1~deb13u1 | - | DoS : déclarations d'attributs XML dupliquées |
+| libuuid1 | CVE-2026-76642 | affected | 2.41.5-0+deb13u1 | - | util-linux : un helper de montage en échec exécute quand même les post-hooks X-mount privilégiés |
+| libuuid1 | CVE-2026-78408 | affected | 2.41.5-0+deb13u1 | - | util-linux : `nsenter --join-cgroup` divulgue l'autorité de migration du cgroup racine |
+| libuuid1 | CVE-2026-78409 | affected | 2.41.5-0+deb13u1 | - | util-linux : `X-mount.subdir` peut s'échapper via des liens symboliques intermédiaires |
+| libuuid1 | CVE-2026-78410 | affected | 2.41.5-0+deb13u1 | - | util-linux : les bind mounts restreints n'épinglent pas la source |
+
+(libc-bin et libc6 partagent la même CVE : 10 CVE distinctes, 11 lignes paquet/CVE, d'où le total de 11.)
+
+Le job reste rouge (`Error: Process completed with exit code 1`) : `exit-code: '1'` bloque sur toute CVE
+`HIGH`/`CRITICAL`, y compris celles sans correctif (`affected`). Seule CVE réellement corrigeable : celle de
+libc (`2.41-12+deb13u6`), via une image de base reconstruite. Les 9 autres n'ont pas de version corrigée.
+
+
+
+### 13
+
+Ligne `purl` de `log4j-core` dans `target/bom.json` (CycloneDX 1.6) :
+
+```
+"purl" : "pkg:maven/org.apache.logging.log4j/log4j-core@2.26.1?type=jar"
+```
+
+Composants de la livraison : **2** (`log4j-core` et `log4j-api`, tous deux en `2.26.1`, scope `required`).
+Le projet lui-même (`pkg:maven/org.sebsy/projet-ci-cd@0.1.0-SNAPSHOT`) est le composant racine du SBOM
+(`metadata.component`), pas un composant livré en plus.
+
+JUnit en est écarté par `<scope>test</scope>` sur la dépendance `junit-jupiter` dans le `pom.xml` : une
+dépendance de scope `test` n'est ni sur le classpath de compilation/exécution, ni embarquée par le plugin
+shade dans le jar livré. Le plugin CycloneDX est configuré avec `<includeTestScope>false</includeTestScope>`
+pour que le SBOM suive la même règle. Le driver `postgresql` (scope `test` aussi) en est écarté de la même façon.

@@ -24,8 +24,8 @@
     <checkstyle.version>3.6.0</checkstyle.version>
     <spotbug.version>4.10.4.1</spotbug.version>
     <spotless.version>3.10.4</spotless.version>
-    <!-- Deliberately outdated: TP 10 needs a real CVE to find (Log4Shell). See the README. -->
-    <log4j.version>2.14.1</log4j.version>
+    <log4j.version>2.26.1</log4j.version>
+    <cyclonedx.version>2.9.3</cyclonedx.version>
     <postgresql.version>42.7.7</postgresql.version>
   </properties>
 
@@ -130,6 +130,24 @@
                 </filter>
               </filters>
             </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <!-- SBOM: target/bom.json lists what the jar ships. Test-scope dependencies (JUnit, the Postgres
+           driver) are left out, since they are not in what we deliver. -->
+      <plugin>
+        <groupId>org.cyclonedx</groupId>
+        <artifactId>cyclonedx-maven-plugin</artifactId>
+        <version>${cyclonedx.version}</version>
+        <configuration>
+          <outputFormat>json</outputFormat>
+          <includeTestScope>false</includeTestScope>
+        </configuration>
+        <executions>
+          <execution>
+            <phase>package</phase>
+            <goals><goal>makeAggregateBom</goal></goals>
           </execution>
         </executions>
       </plugin>
