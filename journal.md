@@ -141,3 +141,22 @@ Prediction:
   - FROM eclipse-temurin:25-jre-noble
 - pour pom.xml:
   - FROM maven:3.9-eclipse-temurin-25 AS build
+
+### 9
+
+```shell
+Run docker run -d --name app -p 8080:8080 "$IMAGE:ci"
+  docker run -d --name app -e HEALTH=down -p 8080:8080 "$IMAGE:ci"
+  for i in $(seq 1 15); do curl -fs localhost:8080/health && break || sleep 1; done
+  curl -fsS http://localhost:8080/health | grep -q '"UP"' \
+    || { docker logs app; echo "::error::/health KO"; exit 1; }
+  docker rm -f app
+  shell: /usr/bin/bash -e {0}
+  env:
+    IMAGE: ghcr.io/driri85/projet-ci-cd
+f9afe2c12bb96ac0b409d1be4a3994a3e68e481b5eebd6d33687729e8a03150b
+curl: (22) The requested URL returned error: 503
+Error: /health KO
+Error: Process completed with exit code 1.
+```
+
