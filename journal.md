@@ -271,3 +271,45 @@ JUnit en est écarté par `<scope>test</scope>` sur la dépendance `junit-jupite
 dépendance de scope `test` n'est ni sur le classpath de compilation/exécution, ni embarquée par le plugin
 shade dans le jar livré. Le plugin CycloneDX est configuré avec `<includeTestScope>false</includeTestScope>`
 pour que le SBOM suive la même règle. Le driver `postgresql` (scope `test` aussi) en est écarté de la même façon.
+
+
+### Pour aller plus loin : SBOM CycloneDX (Maven) contre SBOM Trivy
+
+SBOM Trivy généré en local sur l'image construite (`trivy image --format cyclonedx`, Trivy 0.70.0),
+comparé à `target/bom.json`. Les deux ne décrivent pas le même objet.
+
+| | CycloneDX (Maven) | Trivy (image) |
+|---|---|---|
+| Périmètre | ce que le build livre (le `pom.xml`) | ce qu'il y a dans l'image (OS + jar) |
+| Composants | 2 (`log4j-core`, `log4j-api`) | 29 : 25 paquets Debian, 1 système, 3 `pkg:maven` |
+| Racine | `projet-ci-cd` (type `library`) | `projet-sbom` (type `container`) |
+
+Ce que Trivy voit et que CycloneDX ignore :
+- les 25 paquets système `pkg:deb` (dont `temurin-25-jre`, `libc6`, `libexpat1`, `libuuid1`, `zlib1g`) et la
+  version de l'OS (Debian 13.8) : ce sont ceux des CVE Debian du scan de la PR, Maven ne peut pas les voir ;
+- le contenu réel de `app/app.jar` : Trivy y retrouve aussi `projet-ci-cd` lui-même (3 `pkg:maven` en tout) ;
+- pour chaque composant, l'emplacement où il a été trouvé dans l'image (propriété `aquasecurity:trivy:FilePath`).
+
+Ce que CycloneDX voit et que Trivy ignore :
+- les métadonnées de chaque dépendance : éditeur (« The Apache Software Foundation »), description, licences,
+  références externes, et le hash SHA-1 propre à chaque jar (chez Trivy, les trois hashes sont identiques :
+  c'est celui de `app.jar`) ;
+- le suffixe `?type=jar` des purl ;
+- le contexte du build : scopes et exclusions déclarés dans le `pom.xml` (JUnit, driver Postgres).
+
+Dans les deux cas `vulnerabilities` est vide : `--format cyclonedx` désactive le scan de vulnérabilités,
+sauf avec `--scanners vuln`. Pour tout inventorier il faut les deux : CycloneDX pour la chaîne de build et les
+licences, Trivy pour l'image déployée.
+
+### Pour aller plus loin : de la CVE au correctif (Log4Shell)
+
+| | Date (UTC) | Source |
+|---|---|---|
+| Publication de CVE-2021-44228 | 2021-12-10 10:15 | API NVD |
+| `log4j-core` 2.15.0 (première version corrigée) | 2021-12-09 18:26 | Maven Central |
+
+Écart : le correctif est sorti environ **16 heures avant** la fiche NVD (15 h 49 min). Il n'y a donc pas eu
+de délai entre la CVE et le correctif : le correctif existait déjà quand la CVE est devenue publique.
+
+La 2.15.0 était incomplète : CVE-2021-45046 a demandé la 2.16.0, et CVE-2021-45105 la 2.17.0 (les trois
+étaient signalées par le scan de la PR sur la 2.14.1). Le projet est maintenant en 2.26.1.
