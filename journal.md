@@ -253,3 +253,21 @@ Le job reste rouge (`Error: Process completed with exit code 1`) : `exit-code: '
 `HIGH`/`CRITICAL`, y compris celles sans correctif (`affected`). Seule CVE réellement corrigeable : celle de
 libc (`2.41-12+deb13u6`), via une image de base reconstruite. Les 9 autres n'ont pas de version corrigée.
 
+
+
+### 13
+
+Ligne `purl` de `log4j-core` dans `target/bom.json` (CycloneDX 1.6) :
+
+```
+"purl" : "pkg:maven/org.apache.logging.log4j/log4j-core@2.26.1?type=jar"
+```
+
+Composants de la livraison : **2** (`log4j-core` et `log4j-api`, tous deux en `2.26.1`, scope `required`).
+Le projet lui-même (`pkg:maven/org.sebsy/projet-ci-cd@0.1.0-SNAPSHOT`) est le composant racine du SBOM
+(`metadata.component`), pas un composant livré en plus.
+
+JUnit en est écarté par `<scope>test</scope>` sur la dépendance `junit-jupiter` dans le `pom.xml` : une
+dépendance de scope `test` n'est ni sur le classpath de compilation/exécution, ni embarquée par le plugin
+shade dans le jar livré. Le plugin CycloneDX est configuré avec `<includeTestScope>false</includeTestScope>`
+pour que le SBOM suive la même règle. Le driver `postgresql` (scope `test` aussi) en est écarté de la même façon.

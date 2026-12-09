@@ -40,6 +40,17 @@ jobs:
           name: projet-ci-cd-jar
           path: target/projet-ci-cd-*.jar
           if-no-files-found: error
+
+      # SBOM produit par cyclonedx-maven-plugin (phase package). Le nom porte l'OS du runner : deux
+      # jobs de la matrice (ubuntu, windows) tournent en Java 25 et ne peuvent pas partager un nom.
+      - name: Publish SBOM
+        if: matrix.java == '25'
+        uses: actions/upload-artifact@v7
+        with:
+          name: sbom-${{ matrix.runs }}
+          path: target/bom.json
+          if-no-files-found: error
+
       - name: Publish Report
         uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a  # v3.2.0
         if: always()
