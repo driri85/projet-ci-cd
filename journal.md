@@ -174,3 +174,17 @@ Recent tagged image versions
 le tag "latest" sera mis sur le push le plus récent
 
 
+### Pour aller plus loin
+
+Ce qui cesse de fonctionner
+- Shell et outils : il n'y a plus de sh, bash, curl, wget, apt ni ls dans l'image. docker exec -it app sh échoue.
+- Healthcheck : un HEALTHCHECK CMD curl ... ne marcherait plus. Aucun n'existe dans ce projet. La sonde doit venir de l'extérieur, comme dans votre smoke test et comme le fait
+  Kubernetes.
+- Commandes en forme shell : ENTRYPOINT java -jar app.jar ou CMD sans crochets ne marcheraient plus. Vous êtes déjà en forme exec.
+- Débogage : pour déboguer, il faut le tag :debug (avec busybox) ou docker debug / un conteneur éphémère.
+
+Pourquoi c'est plutôt une bonne nouvelle
+- Moins de surface d'attaque : avec seulement le JRE et ses bibliothèques, il y a moins de paquets, donc moins de CVE dans les scans. Un attaquant qui obtient une exécution de
+  code n'a ni shell, ni curl pour télécharger un outil, ni gestionnaire de paquets.
+- Plus petit : l'image est plus petite que eclipse-temurin:25-jre-noble, donc plus rapide à pousser et à tirer.
+- Plus propre : l'image ne contient que l'application, sans outil de débogage laissé en production.

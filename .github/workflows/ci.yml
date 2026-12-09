@@ -58,3 +58,37 @@ jobs:
           gh issue create
           --title "Echec de la CI sur main (run #${{ github.run_number }})"
           --body "Le run a échoué : $RUN_URL"
+
+  # Service containers need a Linux runner, hence a separate job from the build matrix.
+  integration:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: app
+          POSTGRES_DB: app
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U app -d app"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DB_URL: jdbc:postgresql://localhost:5432/app
+      DB_USER: app
+      DB_PASSWORD: app
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: "25", cache: maven }
+
+      - name: Integration tests
+        run: mvn -B verify -Dtest=PostgresIntegrationTest -Dsurefire.failIfNoSpecifiedTests=false
