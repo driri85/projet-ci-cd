@@ -130,7 +130,7 @@ Pour mesurer comme SonarQube Cloud la couverture du seul code nouveau, et non de
 | contexte avant `.dockerignore` (étape 5)      | ?        |
 | contexte après `.dockerignore`                | ?        |
 | premier build en CI (étape 7)                 | 1.13 min |
-| second build en CI                            |          |
+| second build en CI                            | 34 sec   |
 | visibilité du paquet à sa création (étape 12) |          |
 
 
