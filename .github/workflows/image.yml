@@ -1,0 +1,35 @@
+name: image
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Docker refuse les majuscules dans un nom d'image, alors que
+      # github.repository reprend la casse du compte (ex. Jean-Dupont/demo-cicd).
+      - name: Calculer le nom de l'image (minuscules)
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+
+      - name: Afficher le nom de l'image
+        run: echo "$IMAGE"
+
+      - uses: docker/setup-buildx-action@v4
+
+      - name: Build de l'image (avec cache)
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: false
+          load: true
+          tags: ${{ env.IMAGE }}:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

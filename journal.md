@@ -123,15 +123,15 @@ Pour mesurer comme SonarQube Cloud la couverture du seul code nouveau, et non de
 
 ### 3
 
-| Mesure                                        | Valeur |
-| --------------------------------------------- |--------|
-| taille de `demo-cicd:local` (étape 3)         | 109MB  |
-| taille de `maven:3.9-eclipse-temurin-25`      | 181MB  |
-| contexte avant `.dockerignore` (étape 5)      | ?      |
-| contexte après `.dockerignore`                | ?      |
-| premier build en CI (étape 7)                 |        |
-| second build en CI                            |        |
-| visibilité du paquet à sa création (étape 12) |        |
+| Mesure                                        | Valeur   |
+| --------------------------------------------- |----------|
+| taille de `demo-cicd:local` (étape 3)         | 109MB    |
+| taille de `maven:3.9-eclipse-temurin-25`      | 181MB    |
+| contexte avant `.dockerignore` (étape 5)      | ?        |
+| contexte après `.dockerignore`                | ?        |
+| premier build en CI (étape 7)                 | 1.13 min |
+| second build en CI                            | 34 sec   |
+| visibilité du paquet à sa création (étape 12) |          |
 
 
 ### 4
