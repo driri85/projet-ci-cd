@@ -33,7 +33,7 @@ jobs:
           tags: ${{ env.IMAGE }}:ci
           cache-from: type=gha
           cache-to: type=gha,mode=max
-          
+
       - name: Smoke test
         run: |
           docker run -d --name app -e HEALTH=down -p 8080:8080 "$IMAGE:ci"
