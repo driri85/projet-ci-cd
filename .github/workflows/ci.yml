@@ -90,5 +90,5 @@ jobs:
         uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: "25", cache: maven }
 
-      - name: Integration tests
-        run: mvn -B verify -Dtest=PostgresIntegrationTest -Dsurefire.failIfNoSpecifiedTests=false
+      - name: Verify (avec Postgres)
+        run: mvn -B verify
