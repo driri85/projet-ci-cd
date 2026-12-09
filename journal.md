@@ -188,3 +188,19 @@ Pourquoi c'est plutôt une bonne nouvelle
   code n'a ni shell, ni curl pour télécharger un outil, ni gestionnaire de paquets.
 - Plus petit : l'image est plus petite que eclipse-temurin:25-jre-noble, donc plus rapide à pousser et à tirer.
 - Plus propre : l'image ne contient que l'application, sans outil de débogage laissé en production.
+
+
+
+## TP 10
+
+### 1
+
+```
+$ git ls-remote --tags https://github.com/aquasecurity/trivy-action 'v0.36.0*'
+a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8	refs/tags/v0.36.0
+ed142fd0673e97e23eac54620cfb913e5ce36c25	refs/tags/v0.36.0^{}
+```
+
+C'est la ligne `refs/tags/v0.36.0^{}` (`ed142fd0…`) qui désigne le commit. La première ligne est l'objet
+du tag annoté lui-même (a9c7b0f…), pas un commit : le suffixe `^{}` est le tag « déréférencé ».
+On épingle donc `ed142fd0673e97e23eac54620cfb913e5ce36c25`.
