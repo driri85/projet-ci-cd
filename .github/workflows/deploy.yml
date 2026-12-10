@@ -7,6 +7,14 @@ on:
         description: "Version à déployer, sans le v (ex. 1.0.1)"
         required: true
         type: string
+  workflow_call:                  # appelé par release.yml pour staging
+    inputs:
+      tag:
+        required: true
+        type: string
+      environment:
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -20,7 +28,7 @@ jobs:
       packages: read
       issues: write
     environment:
-      name: production
+      name: ${{ inputs.environment || 'production' }}   # lancement manuel : production
       url: https://github.com/${{ github.repository }}/pkgs/container/${{ github.event.repository.name }}
     steps:
       - name: Login ghcr.io
@@ -30,7 +38,13 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      # À lire avant le docker rm : ensuite l'information est perdue.
+      - name: Retenir la version en place
+        id: previous
+        run: echo "image=$(docker inspect --format '{{.Config.Image}}' app 2>/dev/null || true)" >> "$GITHUB_OUTPUT"
+
       - name: Déployer la version demandée
+        id: deploy
         env:
           TAG: ${{ inputs.tag }}                  # l'entrée passe par l'environnement, jamais dans le script
         run: |
@@ -40,6 +54,7 @@ jobs:
 
       # « Le déploiement s'est terminé » ne dit pas que la bonne version tourne.
       - name: Vérifier le déploiement
+        id: verify
         env:
           TAG: ${{ inputs.tag }}
         run: |
@@ -57,7 +72,20 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}       # pas de checkout : gh doit savoir quel dépôt
           TAG: ${{ inputs.tag }}
+          ENVIRONNEMENT: ${{ inputs.environment || 'production' }}
         run: |
           gh issue create \
-            --title "Déploiement $TAG : OK" \
+            --title "Déploiement $TAG : OK ($ENVIRONNEMENT)" \
             --body "Run n°$GITHUB_RUN_NUMBER : $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+      # Sur un runner neuf, aucune version précédente : l'étape est ignorée. Le job reste rouge.
+      - name: Revenir à la version précédente
+        if: failure() && (steps.deploy.conclusion == 'failure' || steps.verify.conclusion == 'failure') && steps.previous.outputs.image != ''
+        env:
+          PREVIOUS: ${{ steps.previous.outputs.image }}
+        run: |
+          docker rm -f app || true
+          docker run -d --name app -p 8080:8080 "$PREVIOUS"
+          for i in $(seq 1 15); do curl -fs http://localhost:8080/health && break || sleep 1; done
+          curl -fsS http://localhost:8080/health | grep -q '"UP"' \
+            || { docker logs app; echo "::error::/health KO après retour arrière"; exit 1; }

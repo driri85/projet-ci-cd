@@ -415,3 +415,27 @@ Error: /health KO
 Error: Process completed with exit code 1.
 ```
 
+### 11
+{"status":"UP"}{"version":"2.1.5"}
+
+Déploiement 2.1.5 : OK #52
+
+
+### Pour aller plus loin
+
+1. Quelle stratégie ?
+
+Aucune des trois. docker rm -f app puis docker run correspond à un déploiement recreate : on arrête l'ancienne version avant de démarrer la nouvelle, avec une coupure entre les
+deux.
+
+Pour en faire un blue-green, il manque :
+- deux conteneurs en parallèle (app-blue sur 8080, app-green sur 8081) ;
+- un reverse proxy (nginx, Traefik…) devant eux, qui dirige le trafic vers l'un des deux ;
+- une vérification de /health et /version sur la nouvelle version avant la bascule ;
+- l'ancienne version conservée pour revenir en arrière en rebasculant le proxy ;
+- un serveur persistant, car sur le runner il n'y a jamais d'ancienne version.
+
+Le rôle de production devient une promotion : une personne décide de mettre en production une version déjà publiée et vérifiée en staging. C'est la même image, sans
+reconstruction.
+
+L'information manquante est la version qui tournait avant. Il faut la lire avant le docker rm, car ensuite elle est perdue.
