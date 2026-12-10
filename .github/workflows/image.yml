@@ -10,93 +10,9 @@ permissions:
 
 jobs:
   image:
-    runs-on: ubuntu-latest
-    permissions:
+    permissions:              # accordées à ce seul job : le workflow appelé ne peut pas dépasser l'appelant
       contents: read
       packages: write
-    steps:
-      - uses: actions/checkout@v7
-
-      # Docker refuse les majuscules dans un nom d'image, alors que
-      # github.repository reprend la casse du compte (ex. Jean-Dupont/demo-cicd).
-      - name: Calculer le nom de l'image (minuscules)
-        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
-
-      - name: Afficher le nom de l'image
-        run: echo "$IMAGE"
-
-      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
-
-      - name: Build de l'image (avec cache)
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
-        with:
-          context: .
-          push: false
-          load: true
-          tags: ${{ env.IMAGE }}:ci
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
-
-      - name: Smoke test
-        run: |
-          docker run -d --name app -p 8080:8080 "$IMAGE:ci"
-          for i in $(seq 1 15); do curl -fs localhost:8080/health && break || sleep 1; done
-          curl -fsS http://localhost:8080/health | grep -q '"UP"' \
-            || { docker logs app; echo "::error::/health KO"; exit 1; }
-          docker rm -f app
-
-      # Deux perimetres. OS d'abord, non bloquant : les CVE de Debian (souvent sans correctif) sont
-      # publiees dans un rapport, et ce rapport existe meme quand le scan des dependances echoue.
-      - name: Scan Trivy (OS, rapport)
-        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
-        with:
-          image-ref: ${{ env.IMAGE }}:ci
-          vuln-type: os
-          severity: 'HIGH,CRITICAL'
-          format: table
-          output: trivy-os.txt
-          exit-code: '0'
-
-      - name: Publier le rapport OS
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: trivy-os-report
-          path: trivy-os.txt
-          if-no-files-found: warn
-
-      # Bloquant : nos dependances (log4j...) dependent de nous, une CVE HIGH/CRITICAL fait echouer
-      # le job avant le login, donc avant le push.
-      - name: Scan Trivy (dependances, bloquant)
-        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
-        with:
-          image-ref: ${{ env.IMAGE }}:ci
-          vuln-type: library
-          severity: 'HIGH,CRITICAL'
-          exit-code: '1'
-
-      # Publication : seul un push sur main publie, une PR s'arrete au test.
-      - name: Login ghcr.io
-        if: github.event_name == 'push'
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Tags de l'image
-        id: meta
-        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302  # v6.2.0
-        with:
-          images: ${{ env.IMAGE }}
-
-      - name: Publier l'image
-        if: github.event_name == 'push'
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
-        with:
-          context: .
-          push: true
-          tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+    uses: driri85/ci-workflows-driri85/.github/workflows/image.yml@903452bf77a516502b4fa89af7878e0aeec6e74e # main
+    with:
+      tags: type=sha
