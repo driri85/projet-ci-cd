@@ -456,3 +456,30 @@ Fix the failing required checks.
 ci-gateExpected — Waiting for status to be reported
 
 il faut changer ci-gate en gate dans le ruleset sous "Require status checks to pass"
+
+### 13
+
+git diff --stat donne 16 lignes ajoutées et 91 supprimées, soit 75 lignes de moins.
+
+
+### Pour aller plus loin
+
+
+**GitHub App**
+
+release.yml génère un jeton d'installation avec actions/create-github-app-token et le passe à release-please (variable APP_CLIENT_ID, secret APP_PRIVATE_KEY).
+
+- Ce que l'App peut faire et pas le GITHUB_TOKEN : ses PR, push et tags déclenchent d'autres workflows. La Release PR reçoit donc sa CI sans réouverture manuelle.
+- Ce que je lui ai confié : l'écriture sur le code (Contents) et les pull requests de ce dépôt. La clé privée n'expire pas toute seule : quiconque la lit peut créer des jetons jusqu'à sa révocation.
+
+**Composite action ou reusable workflow ?**
+
+J'ai créé l'action composite setup-jdk dans le dépôt partagé. Une composite action remplace des étapes et s'exécute sur le runner du job appelant ; un reusable workflow remplace des jobs entiers, avec leurs propres runners.
+Je préfère la composite action quand le morceau répété doit préparer le job en cours (installer le JDK avant mvn).
+
+**Second projet : qu'est-ce qui casse en premier ?** 
+
+- image.yml : les permissions. Sans packages: write sur le job appelant, le run est refusé au démarrage.
+- java-ci.yml : les inputs, si artifact-path est oublié ou ne correspond à aucun fichier.
+- Secrets : probablement rien, seul le GITHUB_TOKEN est utilisé.
+- Ensuite, les hypothèses cachées qui ne sont pas des inputs : Maven, un Dockerfile à la racine, le port 8080 et /health.

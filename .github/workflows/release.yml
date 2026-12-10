@@ -11,114 +11,49 @@ jobs:
   release:
     runs-on: ubuntu-latest
     permissions:
-      contents: write           # créer le tag et la Release
-      pull-requests: write      # tenir la Release PR à jour
+      contents: read            # le GITHUB_TOKEN n'écrit plus rien ici : c'est l'App qui écrit
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
       tag_name: ${{ steps.release.outputs.tag_name }}
+      version: ${{ steps.release.outputs.version }}     # sans le v
     steps:
+      # Jeton d'installation de la GitHub App : courte durée, limité à ce dépôt et à ces deux droits.
+      - id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc  # v3.4.0
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
       - id: release
         # action tierce : épinglée par SHA, comme au TP 10 ; elle lit les deux fichiers JSON
         uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7  # v5.0.0
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+
   image:
     needs: release
     if: needs.release.outputs.release_created == 'true'
+    permissions:
+      contents: read
+      packages: write           # push sur GHCR
+    uses: driri85/ci-workflows-driri85/.github/workflows/image.yml@903452bf77a516502b4fa89af7878e0aeec6e74e # main
+    with:
+      ref: ${{ needs.release.outputs.tag_name }}   # le code taggé, pas la tête de main
+      tags: type=semver,pattern={{version}},value=${{ needs.release.outputs.tag_name }}
+
+  # SBOM du TP 10 : généré par le build Maven du code taggé, puis attaché à la Release.
+  sbom:
+    needs: [release, image]
     runs-on: ubuntu-latest
     permissions:
       contents: write           # gh release upload
-      packages: write           # push sur GHCR
-    outputs:
-      version: ${{ steps.meta.outputs.version }}   # sans le v
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ needs.release.outputs.tag_name }}   # le code taggé, pas la tête de main
+          ref: ${{ needs.release.outputs.tag_name }}
 
-      # Docker refuse les majuscules dans un nom d'image, alors que
-      # github.repository reprend la casse du compte (ex. Jean-Dupont/demo-cicd).
-      - name: Calculer le nom de l'image (minuscules)
-        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
-
-      - name: Afficher le nom de l'image
-        run: echo "$IMAGE"
-
-      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
-
-      - name: Build de l'image (avec cache)
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
-        with:
-          context: .
-          push: false
-          load: true
-          tags: ${{ env.IMAGE }}:ci
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
-
-      - name: Smoke test
-        run: |
-          docker run -d --name app -p 8080:8080 "$IMAGE:ci"
-          for i in $(seq 1 15); do curl -fs localhost:8080/health && break || sleep 1; done
-          curl -fsS http://localhost:8080/health | grep -q '"UP"' \
-            || { docker logs app; echo "::error::/health KO"; exit 1; }
-          docker rm -f app
-
-      # Deux perimetres. OS d'abord, non bloquant : les CVE de Debian (souvent sans correctif) sont
-      # publiees dans un rapport, et ce rapport existe meme quand le scan des dependances echoue.
-      - name: Scan Trivy (OS, rapport)
-        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
-        with:
-          image-ref: ${{ env.IMAGE }}:ci
-          vuln-type: os
-          severity: 'HIGH,CRITICAL'
-          format: table
-          output: trivy-os.txt
-          exit-code: '0'
-
-      - name: Publier le rapport OS
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: trivy-os-report
-          path: trivy-os.txt
-          if-no-files-found: warn
-
-      # Bloquant : nos dependances (log4j...) dependent de nous, une CVE HIGH/CRITICAL fait echouer
-      # le job avant le login, donc avant le push.
-      - name: Scan Trivy (dependances, bloquant)
-        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
-        with:
-          image-ref: ${{ env.IMAGE }}:ci
-          vuln-type: library
-          severity: 'HIGH,CRITICAL'
-          exit-code: '1'
-
-      # Publication : ce job ne tourne que si une version vient de sortir.
-      - name: Login ghcr.io
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Tags de l'image
-        id: meta
-        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302  # v6.2.0
-        with:
-          images: ${{ env.IMAGE }}
-          tags: |
-            type=semver,pattern={{version}},value=${{ needs.release.outputs.tag_name }}
-
-      - name: Publier l'image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
-        with:
-          context: .
-          push: true
-          tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
-
-      # SBOM du TP 10 : généré par le build Maven du code taggé, puis attaché à la Release.
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -136,12 +71,12 @@ jobs:
 
   # Staging : déployé à chaque release, sans approbation.
   staging:
-    needs: image
+    needs: [release, image]
     permissions:
       contents: read
       packages: read
       issues: write
     uses: ./.github/workflows/deploy.yml
     with:
-      tag: ${{ needs.image.outputs.version }}
+      tag: ${{ needs.release.outputs.version }}
       environment: staging
