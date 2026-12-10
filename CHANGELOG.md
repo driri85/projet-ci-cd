@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.3.5](https://github.com/driri85/projet-ci-cd/compare/v2.3.4...v2.3.5) (2026-12-10)
+
+
+### Bug Fixes
+
+* Update image.yml ([3d9cc3a](https://github.com/driri85/projet-ci-cd/commit/3d9cc3a134b331f100be0eadd1e2b23e1d45a9e9))
+
 ## [2.3.4](https://github.com/driri85/projet-ci-cd/compare/v2.3.3...v2.3.4) (2026-12-10)
 
 
