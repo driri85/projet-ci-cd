@@ -313,3 +313,13 @@ de délai entre la CVE et le correctif : le correctif existait déjà quand la C
 
 La 2.15.0 était incomplète : CVE-2021-45046 a demandé la 2.16.0, et CVE-2021-45105 la 2.17.0 (les trois
 étaient signalées par le scan de la PR sur la 2.14.1). Le projet est maintenant en 2.26.1.
+
+## TP 11
+
+### 4
+
+| PR fusionnée | Version attendue (heure) | Version proposée |
+| ------------ | ------------------------ | ---------------- |
+| `fix: …`     |                          |                  |
+| `feat: …`    |                          |                  |
+| `feat!: …`   |                          |                  |
