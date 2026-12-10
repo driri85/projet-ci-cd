@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.5](https://github.com/driri85/projet-ci-cd/compare/v2.1.4...v2.1.5) (2026-12-10)
+
+
+### Bug Fixes
+
+* updated deploy.yml for etape 11 ([cc8a7dc](https://github.com/driri85/projet-ci-cd/commit/cc8a7dcc5437abd187be490df1fae5904cc010f8))
+
 ## [2.1.4](https://github.com/driri85/projet-ci-cd/compare/v2.1.3...v2.1.4) (2026-12-10)
 
 
