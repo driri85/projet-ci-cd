@@ -406,3 +406,12 @@ heure: 11:57
 
 {"version":"2.1.0"}
 temps pris: 17s
+
+### 8
+
+```shell
+curl: (22) The requested URL returned error: 503
+Error: /health KO
+Error: Process completed with exit code 1.
+```
+
