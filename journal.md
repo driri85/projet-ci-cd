@@ -444,6 +444,10 @@ L'information manquante est la version qui tournait avant. Il faut la lire avant
 ### 7
 
 |                  | Prédiction (heure) | Étape 7     | Étape 8, après `if: always()` |
-| ---------------- |--------------------|-------------| ----------------------------- |
-| État de ci-gate  | exit-code: 0       | skipped     |                               |
-| Bouton de fusion | grisé              | fonctionnel |                               |
+| ---------------- |--------------------|-------------|-------------------------------|
+| État de ci-gate  | exit-code 1       | skipped     | exit code 1                   |
+| Bouton de fusion | grisé              | fonctionnel | grisé                         |
+
+Required checks failing
+Fix the failing required checks.
+

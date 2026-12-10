@@ -16,7 +16,7 @@ class VersionTest {
         Version version = Version.parse("1.4.2");
 
         assertEquals(1, version.major());
-        assertEquals(5, version.minor());
+        assertEquals(4, version.minor());
         assertEquals(2, version.patch());
     }
 
