@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.3.4](https://github.com/driri85/projet-ci-cd/compare/v2.3.3...v2.3.4) (2026-12-10)
+
+
+### Bug Fixes
+
+* Update ci.yml ([9287a1a](https://github.com/driri85/projet-ci-cd/commit/9287a1a4a82807a16f1cf2b5628da0813ce443e3))
+
 ## [2.3.3](https://github.com/driri85/projet-ci-cd/compare/v2.3.2...v2.3.3) (2026-12-10)
 
 
