@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/driri85/projet-ci-cd/compare/v1.0.0...v2.0.0) (2026-12-10)
+
+
+### ⚠ BREAKING CHANGES
+
+* created etape 7
+
+### Features
+
+* PR release pour etape 8 ([0e1803c](https://github.com/driri85/projet-ci-cd/commit/0e1803c97de9dc73b193a6a6e5d148945e6c5338))
+
 ## [1.0.0](https://github.com/driri85/projet-ci-cd/compare/v0.2.0...v1.0.0) (2026-12-10)
 
 
