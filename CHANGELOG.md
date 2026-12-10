@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.3.2](https://github.com/driri85/projet-ci-cd/compare/v2.3.1...v2.3.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* etape 7 ([e356e20](https://github.com/driri85/projet-ci-cd/commit/e356e20d1c0810c5a31cfbab1a833c80f533a4f5))
+* etape 7 ([9283623](https://github.com/driri85/projet-ci-cd/commit/92836238220bc1a77efded8d7b834598d07696fa))
+* etape 8 ([fc7af85](https://github.com/driri85/projet-ci-cd/commit/fc7af8595b764db81585c4cdd40ef72e864da1de))
+* etape 9 ([8d3c06a](https://github.com/driri85/projet-ci-cd/commit/8d3c06ae5c4113993fbfdec324f46bda02596186))
+
 ## [2.3.1](https://github.com/driri85/projet-ci-cd/compare/v2.3.0...v2.3.1) (2026-12-10)
 
 
