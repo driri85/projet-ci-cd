@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.3.0](https://github.com/driri85/projet-ci-cd/compare/v2.2.0...v2.3.0) (2026-12-10)
+
+
+### Features
+
+* updated ci.yml ([0272952](https://github.com/driri85/projet-ci-cd/commit/0272952cee9c21aaac6039a6d8c6e07c35df174b))
+* updated ci.yml ([dad1047](https://github.com/driri85/projet-ci-cd/commit/dad1047433e05db07a7acf127b48971bc0527864))
+
 ## [2.2.0](https://github.com/driri85/projet-ci-cd/compare/v2.1.5...v2.2.0) (2026-12-10)
 
 
