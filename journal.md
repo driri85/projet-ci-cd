@@ -322,7 +322,11 @@ La 2.15.0 était incomplète : CVE-2021-45046 a demandé la 2.16.0, et CVE-2021-
 | ------------ |--------------------------|------------------|
 | `fix: …`     | 0.1.1(9:50)              | 0.1.1            |
 | `feat: …`    | 0.2.0(9:50)              | 0.2.0            |
-| `feat!: …`   | 1.0.0(9:50)              |                  |
+| `feat!: …`   | 1.0.0(9:50)              | 1.0.0            |
 
 ### 7
 
+combien de checks vous y voyez: 9
+combien vous en attendez si vous la fermez puis la rouvrez vous-même: 9
+
+### 8
