@@ -443,7 +443,7 @@ L'information manquante est la version qui tournait avant. Il faut la lire avant
 
 ### 7
 
-|                  | Prédiction (heure) | Étape 7 | Étape 8, après `if: always()` |
-| ---------------- |--------------------| ------- | ----------------------------- |
-| État de ci-gate  | exit-code: 0       |         |                               |
-| Bouton de fusion | grisé              |         |                               |
+|                  | Prédiction (heure) | Étape 7     | Étape 8, après `if: always()` |
+| ---------------- |--------------------|-------------| ----------------------------- |
+| État de ci-gate  | exit-code: 0       | skipped     |                               |
+| Bouton de fusion | grisé              | fonctionnel |                               |

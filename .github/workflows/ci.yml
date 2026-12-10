@@ -23,6 +23,7 @@ jobs:
       artifact-path: target/projet-ci-cd-*.jar
 
   ci-gate:
+    if: always()
     needs: [ci]
     runs-on: ubuntu-latest
     steps:
