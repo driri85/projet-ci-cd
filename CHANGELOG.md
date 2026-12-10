@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.1.1](https://github.com/driri85/projet-ci-cd/compare/v2.1.0...v2.1.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* updated journal.md ([0029f0f](https://github.com/driri85/projet-ci-cd/commit/0029f0fd264c0ac9fca9814a0c89015c90714649))
+* updated journal.md ([c9f987e](https://github.com/driri85/projet-ci-cd/commit/c9f987e6aa8a061b8206cdef4290a92851d8d5b9))
+
 ## [2.1.0](https://github.com/driri85/projet-ci-cd/compare/v2.0.1...v2.1.0) (2026-12-10)
 
 
