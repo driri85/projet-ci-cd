@@ -451,3 +451,8 @@ L'information manquante est la version qui tournait avant. Il faut la lire avant
 Required checks failing
 Fix the failing required checks.
 
+### 10
+
+ci-gateExpected — Waiting for status to be reported
+
+il faut changer ci-gate en gate dans le ruleset sous "Require status checks to pass"
