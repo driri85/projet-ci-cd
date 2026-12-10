@@ -22,7 +22,7 @@ jobs:
       java-version: ${{ matrix.java }}
       artifact-path: target/projet-ci-cd-*.jar
 
-  ci-gate:
+  gate:
     if: always()
     needs: [ci]
     runs-on: ubuntu-latest
