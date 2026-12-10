@@ -439,3 +439,11 @@ Le rôle de production devient une promotion : une personne décide de mettre en
 reconstruction.
 
 L'information manquante est la version qui tournait avant. Il faut la lire avant le docker rm, car ensuite elle est perdue.
+
+
+### 7
+
+|                  | Prédiction (heure) | Étape 7 | Étape 8, après `if: always()` |
+| ---------------- |--------------------| ------- | ----------------------------- |
+| État de ci-gate  | exit-code: 0       |         |                               |
+| Bouton de fusion | grisé              |         |                               |
