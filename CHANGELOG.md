@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.2.0](https://github.com/driri85/projet-ci-cd/compare/v2.1.5...v2.2.0) (2026-12-10)
+
+
+### Features
+
+* Pour aller plus loin ([9231bb0](https://github.com/driri85/projet-ci-cd/commit/9231bb0e41ded2063a7750b18ef4631754cc95e1))
+* Pour aller plus loin ([03043b5](https://github.com/driri85/projet-ci-cd/commit/03043b56529dddd0135cb84c3b7ed685040a3184))
+
 ## [2.1.5](https://github.com/driri85/projet-ci-cd/compare/v2.1.4...v2.1.5) (2026-12-10)
 
 
