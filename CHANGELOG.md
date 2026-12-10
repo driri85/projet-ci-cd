@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/driri85/projet-ci-cd/compare/v0.1.1...v0.2.0) (2026-12-10)
+
+
+### Features
+
+* updated etape 4 ([153d8f7](https://github.com/driri85/projet-ci-cd/commit/153d8f771048dadd5d21b4754b3da29b7a753cc4))
+
 ## [0.1.1](https://github.com/driri85/projet-ci-cd/compare/v0.1.0...v0.1.1) (2026-12-10)
 
 
