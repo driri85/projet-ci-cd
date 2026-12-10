@@ -391,3 +391,11 @@ tags:
 ## TP 12
 
 ### 3
+
+Some checks are waiting for approval
+This workflow requires approval from a maintainer.
+
+d'après les réglages, les seul personnes qui peuvent aprouvé sont moi (propriétaire) et les colaborateurs (ici: ssy-sdv)
+
+### 4
+
