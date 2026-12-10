@@ -456,3 +456,7 @@ Fix the failing required checks.
 ci-gateExpected — Waiting for status to be reported
 
 il faut changer ci-gate en gate dans le ruleset sous "Require status checks to pass"
+
+### 13
+
+git diff --stat donne 16 lignes ajoutées et 91 supprimées, soit 75 lignes de moins.
