@@ -1,0 +1,22 @@
+name: release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read                # par défaut, rien en écriture
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write           # créer le tag et la Release
+      pull-requests: write      # tenir la Release PR à jour
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - id: release
+        # action tierce : épinglée par SHA, comme au TP 10 ; elle lit les deux fichiers JSON
+        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7  # v5.0.0
