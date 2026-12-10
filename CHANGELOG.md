@@ -1,5 +1,20 @@
 # Changelog
 
+## [2.1.0](https://github.com/driri85/projet-ci-cd/compare/v2.0.1...v2.1.0) (2026-12-10)
+
+
+### Features
+
+* added deploy.yml ([8aff125](https://github.com/driri85/projet-ci-cd/commit/8aff125b4db451b4dd32efb707b6d6a851e27a59))
+* added deploy.yml ([b47c7a8](https://github.com/driri85/projet-ci-cd/commit/b47c7a8544c2c1d51ebc43b78c20c2fd31316818))
+
+## [2.0.1](https://github.com/driri85/projet-ci-cd/compare/v2.0.0...v2.0.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* created etape 9, 10 et 11 ([c417099](https://github.com/driri85/projet-ci-cd/commit/c41709933a11264e8d2148297461ba25812c3bae))
+
 ## [2.0.0](https://github.com/driri85/projet-ci-cd/compare/v1.0.0...v2.0.0) (2026-12-10)
 
 
