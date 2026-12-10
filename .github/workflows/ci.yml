@@ -1,105 +1,23 @@
 name: CI/CD
 
-permissions:
-  contents: read
-
 on:
   pull_request:
   push:
-    branches: [ main ]
+    branches: [main]
   workflow_dispatch:
 
-concurrency: { group: "ci${{github.ref}}", cancel-in-progress: true }
+concurrency: { group: "ci${{ github.ref }}", cancel-in-progress: true }
+
+permissions:
+  contents: read
 
 jobs:
-  build:
-    permissions:
-      contents: read
-      checks: write
-      issues: write
+  ci:
     strategy:
-      matrix: { java: ['21','25'], runs: ["ubuntu-latest", "windows-latest"]}
       fail-fast: false
-    runs-on: ${{matrix.runs}}
-
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v7
-
-      - name: Setup Java
-        uses: actions/setup-java@v6
-        with: { distribution: temurin, java-version: "${{matrix.java}}", cache: maven }
-
-      - name: Verify
-        run: mvn -B verify
-
-      - name: Publish
-        if: matrix.java == '25'
-        uses: actions/upload-artifact@v7
-        with:
-          name: projet-ci-cd-jar
-          path: target/projet-ci-cd-*.jar
-          if-no-files-found: error
-
-      # SBOM produit par cyclonedx-maven-plugin (phase package). Le nom porte l'OS du runner : deux
-      # jobs de la matrice (ubuntu, windows) tournent en Java 25 et ne peuvent pas partager un nom.
-      - name: Publish SBOM
-        if: matrix.java == '25'
-        uses: actions/upload-artifact@v7
-        with:
-          name: sbom-${{ matrix.runs }}
-          path: target/bom.json
-          if-no-files-found: error
-
-      - name: Publish Report
-        uses: dorny/test-reporter@cfe4f467e06cc05e761e95598cef167f4cdde525  # v3.3.1
-        if: always()
-        with:
-          name: Tests (JDK ${{ matrix.java }})
-          path: target/surefire-reports/*.xml
-          reporter: java-junit
-
-      - name: Open Issue
-        if: failure() && github.ref == 'refs/heads/main' && matrix.java == '25' && matrix.runs == 'ubuntu-latest'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: >
-          gh issue create
-          --title "Echec de la CI sur main (run #${{ github.run_number }})"
-          --body "Le run a échoué : $RUN_URL"
-
-  # Service containers need a Linux runner, hence a separate job from the build matrix.
-  integration:
-    permissions:
-      contents: read
-    runs-on: ubuntu-latest
-    services:
-      postgres:
-        image: postgres:18
-        env:
-          POSTGRES_USER: app
-          POSTGRES_PASSWORD: app
-          POSTGRES_DB: app
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U app -d app"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
-    env:
-      DB_URL: jdbc:postgresql://localhost:5432/app
-      DB_USER: app
-      DB_PASSWORD: app
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v7
-
-      - name: Setup Java
-        uses: actions/setup-java@v6
-        with: { distribution: temurin, java-version: "25", cache: maven }
-
-      - name: Verify (avec Postgres)
-        run: mvn -B verify
+      matrix:
+        java: ['21', '25']
+    uses: driri85/ci-workflows-driri85/.github/workflows/java-ci.yml@cd8f4089e1333035462b6e867358bf7fc2e14d4f # main
+    with:
+      java-version: ${{ matrix.java }}
+      artifact-path: target/projet-ci-cd-*.jar
