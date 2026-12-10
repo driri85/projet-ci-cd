@@ -17,7 +17,7 @@ jobs:
       fail-fast: false
       matrix:
         java: ['21', '25']
-    uses: driri85/ci-workflows-driri85/.github/workflows/java-ci.yml@cd8f4089e1333035462b6e867358bf7fc2e14d4f # main
+    uses: driri85/ci-workflows-driri85/.github/workflows/java-ci.yml@f5fb6516949aae1b6a95742bfeb40bba7ae23796 # main
     with:
       java-version: ${{ matrix.java }}
       artifact-path: target/projet-ci-cd-*.jar
