@@ -30,9 +30,23 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Récupérer l'image demandée
+      - name: Déployer la version demandée
+        env:
+          TAG: ${{ inputs.tag }}                  # l'entrée passe par l'environnement, jamais dans le script
+        run: |
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"  # Docker refuse les majuscules
+          docker rm -f app || true                # sur un vrai serveur, l'ancienne version tourne encore
+          docker run -d --name app -p 8080:8080 "$IMAGE:$TAG"
+
+      # « Le déploiement s'est terminé » ne dit pas que la bonne version tourne.
+      - name: Vérifier le déploiement
         env:
           TAG: ${{ inputs.tag }}
         run: |
-          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
-          docker pull "$IMAGE:$TAG"
+          for i in $(seq 1 15); do curl -fs http://localhost:8080/health && break || sleep 1; done
+          curl -fsS http://localhost:8080/health | grep -q '"UP"' \
+            || { docker logs app; echo "::error::/health KO"; exit 1; }
+          VERSION="$(curl -fsS http://localhost:8080/version)"
+          echo "$VERSION"
+          echo "$VERSION" | grep -qF "\"version\":\"$TAG\"" \
+            || { docker logs app; echo "::error::/version ne renvoie pas la version demandée"; exit 1; }
