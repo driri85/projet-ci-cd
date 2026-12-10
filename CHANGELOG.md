@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.3](https://github.com/driri85/projet-ci-cd/compare/v2.1.2...v2.1.3) (2026-12-10)
+
+
+### Bug Fixes
+
+* updated deploy.md ([a8ea7f1](https://github.com/driri85/projet-ci-cd/commit/a8ea7f16648107badee793e1099118204374c9e2))
+
 ## [2.1.2](https://github.com/driri85/projet-ci-cd/compare/v2.1.1...v2.1.2) (2026-12-10)
 
 
