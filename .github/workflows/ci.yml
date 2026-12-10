@@ -21,3 +21,9 @@ jobs:
     with:
       java-version: ${{ matrix.java }}
       artifact-path: target/projet-ci-cd-*.jar
+
+  ci-gate:
+    needs: [ci]
+    runs-on: ubuntu-latest
+    steps:
+      - run: '[ "${{ needs.ci.result }}" = "success" ] || exit 1'
