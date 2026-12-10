@@ -323,3 +323,4 @@ La 2.15.0 était incomplète : CVE-2021-45046 a demandé la 2.16.0, et CVE-2021-
 | `fix: …`     |                          |                  |
 | `feat: …`    |                          |                  |
 | `feat!: …`   |                          |                  |
+
