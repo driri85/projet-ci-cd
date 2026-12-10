@@ -27,6 +27,8 @@ jobs:
     permissions:
       contents: write           # gh release upload
       packages: write           # push sur GHCR
+    outputs:
+      version: ${{ steps.meta.outputs.version }}   # sans le v
     steps:
       - uses: actions/checkout@v7
         with:
@@ -131,3 +133,15 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ needs.release.outputs.tag_name }}
         run: gh release upload "$TAG" target/bom.json
+
+  # Staging : déployé à chaque release, sans approbation.
+  staging:
+    needs: image
+    permissions:
+      contents: read
+      packages: read
+      issues: write
+    uses: ./.github/workflows/deploy.yml
+    with:
+      tag: ${{ needs.image.outputs.version }}
+      environment: staging
