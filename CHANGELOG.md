@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.0.0](https://github.com/driri85/projet-ci-cd/compare/v0.2.0...v1.0.0) (2026-12-10)
+
+
+### ⚠ BREAKING CHANGES
+
+* updated journal.md
+
+### Features
+
+* updated journal.md ([6a91188](https://github.com/driri85/projet-ci-cd/commit/6a91188ef4c97ef94cb4f953929f854c50c84e3c))
+
 ## [0.2.0](https://github.com/driri85/projet-ci-cd/compare/v0.1.1...v0.2.0) (2026-12-10)
 
 
