@@ -36,7 +36,7 @@ jobs:
         run: |
           IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"  # Docker refuse les majuscules
           docker rm -f app || true                # sur un vrai serveur, l'ancienne version tourne encore
-          docker run -d --name app -p 8080:8080 "$IMAGE:$TAG"
+          docker run -d -e HEALTH=down --name app -p 8080:8080 "$IMAGE:$TAG"
 
       # « Le déploiement s'est terminé » ne dit pas que la bonne version tourne.
       - name: Vérifier le déploiement
